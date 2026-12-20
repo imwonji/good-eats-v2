@@ -1,7 +1,7 @@
 name: good_eats
-description: Good Eats v2 - group restaurant decision app (UI-only midterm project).
+description: Good Eats v2 - group restaurant decision app (final project, json-server + Provider).
 publish_to: "none"
-version: 1.0.0+1
+version: 2.0.0+2
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
@@ -10,6 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   http: ^1.2.0
+  provider: ^6.1.2
 
 dev_dependencies:
   flutter_test:
