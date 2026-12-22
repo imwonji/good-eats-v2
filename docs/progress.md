@@ -1,17 +1,53 @@
-# 진행 기록 (docs/progress.md)
+# progress.md — 커밋마다 한 줄 진행 기록
 
-규칙: **한 단계 = 한 줄.** 무엇을 했나 · 어떻게 확인했나 · 결과 · 커밋.
-AI가 관여한 단계는 `AI` 칸에 `prompt-log.md`의 번호를 적는다. 빌드가 성공할 때마다 커밋하고 해시를 적는다.
-(커밋 해시 확인: `git log --oneline -1`)
+> 형식: `날짜 · 한 일(커밋) · 확인(analyze / test / build) · 다음`
+> 12/22부터 가이드 규칙대로 커밋마다 이 표에 한 줄을 더한다.
 
-## 0. 기획
+| 날짜 | 한 일 (커밋) | 확인 | 다음 |
+|---|---|---|---|
+| 10/29 | `85ddfbb` 중간고사 제출 (UI 프로토타입, GET만) | 1분 데모 영상 | 기말 계획 |
+| 12/3 | 기말 정의서 제출 (저장소 커밋 없음) | — | 구현 |
+| 12/20 | (커밋 없음) Claude와 정의서 기준 v2 초안 작성 · 검증 (클라우드 작업 공간) | analyze ✓ · test 11 ✓ · build web ✓ · 브라우저 ①→⑤ ✓ | 내 노트북으로 옮기기 |
+| 12/20 | `dbf0061` db.json · 모델 · 입력 검증 · Repository | 이 커밋 전엔 확인 안 돌림 (실수) → 다음 커밋들 뒤에 analyze ✓ | 플랫폼 폴더 |
+| 12/20 | `d11f49c` Provider 의존성 · 내 Flutter 3.47.4로 플랫폼 폴더 생성 | — | analyze |
+| 12/20 | `be30881` analysis_options (flutter create가 바꾼 것) | analyze ✓ No issues · json-server 4개 경로 ✓ | push |
+| 12/20 | `2ebe4ec` package-lock + 첫 push | push ✓ | ViewModel |
+| 12/22 | `b2d5a87` GroupViewModel · scoring | analyze ✓ · ⚠ 미리 해 둔 `git rm`이 섞여 이 커밋 하나만으로는 빌드 안 됨 | 화면 |
+| 12/22 | `494f92d` 화면①~⑤ + 그린 테마 | analyze ✓ · **내 노트북 Chrome에서 ①→⑤ 끝까지 동작** | 테스트 |
+| 12/22 | `ae9a683` 테스트 | test 11 ✓ (Windows) | 문서 |
+| 12/22 | `69a2d81` 문서 + push | push ✓ | 교수님 시작 저장소와 비교 |
+| 12/22 | (이 커밋) 가이드 규칙 반영: goal 실명·학번 삭제, AGENTS 규칙, menu.md, progress 형식, 빠진 AI 줄 기록 | analyze ✓ · test ✓ · build web ✓ | 다크패턴 예시 |
+
+## 빠진 AI 줄 (12/22 이전 커밋)
+
+12/22에 교수님 시작 저장소(`gai3008-final-starter`)를 보고 **커밋 마지막 줄 `AI: 도구 / 받아들임 / 고침 / 버림` 규칙**을 알았다.
+그 전 커밋 9개에는 이 줄이 없다. 규칙상 `--amend` · `rebase` · `--force`로 고치지 않고 여기에 적는다. 이후 커밋은 모두 마지막 줄에 넣는다.
+
+| 커밋 | AI 줄 |
+|---|---|
+| `dbf0061` | AI: Claude / db.json · 모델 · 입력 검증 · Repository 초안 받아들임 / — / — |
+| `d11f49c` | AI: Claude / pubspec(Provider 추가) · 명령어 받아들임 / — / — |
+| `be30881` | AI: 사용 안 함 (flutter create가 바꾼 파일) |
+| `2ebe4ec` | AI: 사용 안 함 (npm i가 바꾼 파일) |
+| `b2d5a87` | AI: Claude / ViewModel · 점수 규칙 받아들임 / — / — |
+| `494f92d` | AI: Claude / 화면 5개 받아들임 / 탁한 주황 팔레트를 그린으로 고침 (4가지 비교 후 내가 고름) / 주황 팔레트 버림 |
+| `ae9a683` | AI: Claude / 테스트 받아들임 / — / — |
+| `69a2d81` | AI: Claude / 문서 초안 받아들임 / — / — |
+
+("—" 칸은 내가 코드를 다시 읽고 고친 것 · 버린 것이 있으면 채운다. `docs/prompt-log.md` 판단 칸과 같게.)
+
+---
+
+## 부록: 단계별 상세 기록
+
+### 0. 기획
 
 | 날짜 | 단계 | 확인 방법 · 결과 | AI | 커밋 |
 |---|---|---|---|---|
 | 10/29 | 중간고사 제출: UI 프로토타입 (GET만, 상태관리 없음) | 1분 데모 영상 | #1–4 | `85ddfbb` |
 | 12/3 | 기말 정의서(goal.md) 확정·제출 | 제출 완료 | | |
 
-## 1. 구현 (12/20)
+### 1. 구현 (12/20)
 
 | 날짜 | 단계 | 확인 방법 · 결과 | AI | 커밋 |
 |---|---|---|---|---|
@@ -30,7 +66,7 @@ AI가 관여한 단계는 `AI` 칸에 `prompt-log.md`의 번호를 적는다. �
 | 12/20 | 테스트 11개, 문서(README · AGENTS · architecture · data-flow · verification · dark-patterns · store) | 깨끗한 복사본에서 pub get → analyze → test → build web 성공 | #11, #12 | |
 | 12/20 | 팔레트 변경: 4가지 비교 후 **그린 선택**, 카드 디자인 정리, 결과 카드 글자 대비 수정 | 실제 앱 스크린샷 4종 비교, 테스트 11개 통과 | #14 | |
 
-## 1-2. 내 노트북에서 화면·테스트·문서 (12/22)
+### 1-2. 내 노트북에서 화면·테스트·문서 (12/22)
 
 | 날짜 | 단계 | 확인 방법 · 결과 | AI | 커밋 |
 |---|---|---|---|---|
@@ -40,7 +76,7 @@ AI가 관여한 단계는 `AI` 칸에 `prompt-log.md`의 번호를 적는다. �
 | 12/22 21:06 | 테스트 | `flutter test` 11개 모두 통과 (Flutter 3.47.4, Windows) | #11 | `ae9a683` |
 | 12/22 21:06 | 문서 (README · AGENTS · architecture · data-flow · verification · dark-patterns · store · progress · prompt-log) + push | `2ebe4ec..69a2d81 main -> main` | #12 | `69a2d81` |
 
-## 2. 확인 · 리뷰 (직접 채우기)
+### 2. 확인 · 리뷰 (직접 채우기)
 
 | 날짜 | 단계 | 확인 방법 · 결과 | AI | 커밋 |
 |---|---|---|---|---|
@@ -52,7 +88,7 @@ AI가 관여한 단계는 `AI` 칸에 `prompt-log.md`의 번호를 적는다. �
 | | 친구 리뷰 3 | 걸린 시간: | | |
 | | 리뷰 반영: | 무엇을 왜 바꿨나: | | |
 
-## 3. 제출 (직접 채우기)
+### 3. 제출 (직접 채우기)
 
 | 날짜 | 단계 | 확인 방법 · 결과 | 커밋 |
 |---|---|---|---|
@@ -61,7 +97,7 @@ AI가 관여한 단계는 `AI` 칸에 `prompt-log.md`의 번호를 적는다. �
 | | 태그 v2.0 | 깨끗한 clone에서 analyze · test · build 성공 | |
 | | 제출 | 저장소 URL · 영상 링크 · 자료 · 포트폴리오 | |
 
-## 배운 것 · 막힌 것 (한 줄씩, 발표 "검증" 파트에 그대로 씀)
+### 배운 것 · 막힌 것 (한 줄씩, 발표 "검증" 파트에 그대로 씀)
 - FutureBuilder의 future를 build 안에서 만들면 화면이 다시 그려질 때마다 요청이 또 나감 → ViewModel에 보관
 - 정의서의 그림(POST만)과 실제 코드가 달라짐 → 그림을 고치고 이유를 architecture.md에 남김
 - iOS 앱 설치는 Mac이 필요 → Windows에서는 Flutter Web + Safari로 실기기 확인
