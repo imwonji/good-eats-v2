@@ -21,7 +21,10 @@ flowchart TD
   JS[(json-server<br/>/groups /votes<br/>/restaurants /reasons)]
   OM[(Open-Meteo<br/>날씨 코드)]
 
+  SV[SettingsViewModel<br/>다크패턴 예시 켜기/끄기]
+
   S1 & S2 & S3 & S4 & S5 -- "context.watch / read" --> VM
+  S1 & S3 & S4 --> SV
   VM --> GR & RR & WR
   GR & RR --> AC --> JS
   WR --> OM
@@ -48,7 +51,8 @@ Repository를 따로 둔 덕분에 테스트에서 가짜 Repository(`test/fakes
 | GroupViewModel | `lib/viewmodel/group_view_model.dart` (+ `scoring.dart`) |
 | Repository | `lib/data/group_repository.dart`, `restaurant_repository.dart`, `weather_repository.dart`, `api_client.dart` |
 | 모델 | `lib/model/restaurant.dart`, `group.dart`, `vote.dart`, `validators.dart` |
-| Provider 연결 | `lib/main.dart` — `ChangeNotifierProvider` 하나 |
+| SettingsViewModel | `lib/viewmodel/settings_view_model.dart` (학습용 스위치, 서버와 상관없음) |
+| Provider 연결 | `lib/main.dart` — `MultiProvider`로 ViewModel 2개 |
 
 **확인한 방법**
 1. `grep -r "package:http" lib/ui` → 결과 없음 (화면은 서버를 직접 부르지 않음).

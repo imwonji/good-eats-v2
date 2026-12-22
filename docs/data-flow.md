@@ -1,10 +1,10 @@
 # ⑦ 데이터 흐름 뷰
 
-## 따라가 보기: 원호의 취향 한 건이 결과가 되기까지
+## 따라가 보기: 지민의 취향 한 건이 결과가 되기까지
 
 ```mermaid
 sequenceDiagram
-  actor U as 원호
+  actor U as 지민
   participant F as 화면② PreferenceForm
   participant VM as GroupViewModel
   participant R as GroupRepository
@@ -14,7 +14,7 @@ sequenceDiagram
 
   U->>F: 일식 선택, 예산 12000, 거리 1
   F->>F: Validators (음식 ≥1, 5,000~50,000원, 0.1~3km)
-  F->>VM: savePreference("원호", Preference)
+  F->>VM: savePreference("지민", Preference)
   VM->>R: updateMembers(group)
   R->>S: PATCH /groups/1 {members:[...]}
   S-->>R: 200 + 저장된 그룹
@@ -23,7 +23,7 @@ sequenceDiagram
   VM-->>L: ranked 다시 계산 (scoring.dart)
   L->>L: AnimatedList: 조건 밖 식당 빠짐, 순위 변경
   U->>L: 멘야 신촌 탭 → 화면④ 투표
-  L->>VM: vote("원호", 3) → POST /votes
+  L->>VM: vote("지민", 3) → POST /votes
   VM-->>P: winner = 최다 득표 (동점이면 점수)
   P->>S: GET /reasons?restaurantId=3 (AI 한 줄)
 ```
