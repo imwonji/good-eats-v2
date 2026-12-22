@@ -30,11 +30,20 @@ AI가 관여한 단계는 `AI` 칸에 `prompt-log.md`의 번호를 적는다. �
 | 12/20 | 테스트 11개, 문서(README · AGENTS · architecture · data-flow · verification · dark-patterns · store) | 깨끗한 복사본에서 pub get → analyze → test → build web 성공 | #11, #12 | |
 | 12/20 | 팔레트 변경: 4가지 비교 후 **그린 선택**, 카드 디자인 정리, 결과 카드 글자 대비 수정 | 실제 앱 스크린샷 4종 비교, 테스트 11개 통과 | #14 | |
 
+## 1-2. 내 노트북에서 화면·테스트·문서 (12/22)
+
+| 날짜 | 단계 | 확인 방법 · 결과 | AI | 커밋 |
+|---|---|---|---|---|
+| 12/22 21:00 | 중간고사 화면 삭제, ViewModel 커밋 | `flutter analyze` "No issues found!". 실수: 미리 해 둔 `git rm`이 이 커밋에 같이 들어가서 이 커밋 하나만으로는 빌드가 안 됨 (옛 main.dart가 지운 화면을 가리킴) → 바로 다음 커밋에서 해결 | #7, #8 | `b2d5a87` |
+| 12/22 21:00 | 화면①~⑤ + 그린 테마 | 다음 커밋부터 다시 빌드됨 | #9, #10, #14 | `494f92d` |
+| 12/22 21:05 | **처음으로 내 노트북 Chrome에서 실행** (`flutter run -d chrome` + json-server) | 그룹 만들기 → 취향 → 후보 → 취향 수정 → 투표 → 카드 뒤집기까지 ①→⑤ 끝까지 동작 확인 | | |
+| 12/22 21:06 | 테스트 | `flutter test` 11개 모두 통과 (Flutter 3.47.4, Windows) | #11 | `ae9a683` |
+| 12/22 21:06 | 문서 (README · AGENTS · architecture · data-flow · verification · dark-patterns · store · progress · prompt-log) + push | `2ebe4ec..69a2d81 main -> main` | #12 | `69a2d81` |
+
 ## 2. 확인 · 리뷰 (직접 채우기)
 
 | 날짜 | 단계 | 확인 방법 · 결과 | AI | 커밋 |
 |---|---|---|---|---|
-| | 내 노트북에서 첫 실행 (json-server + Chrome) | | | |
 | | 아이폰 실기기 (Flutter Web + Safari) | 기기·iOS 버전: | | |
 | | 오류 상태 확인 (서버 끄고 다시 시도) | | | |
 | | 동작 줄이기 켜고 확인 | | | |
