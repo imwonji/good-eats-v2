@@ -73,7 +73,8 @@ class CandidateListPage extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
                 child: Text(
                   '순위는 취향 점수로만 정해요 (광고 없음) · '
-                  '투표 ${vm.totalVotes}/${vm.members.length}',
+                  '투표 ${vm.totalVotes}/${vm.members.length}'
+                  '${vm.nextVoter == null ? '' : ' · 다음 차례 ${vm.nextVoter}'}',
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               ),

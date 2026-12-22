@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/foundation.dart';
 
 import '../data/group_repository.dart';
@@ -15,20 +17,24 @@ class GroupViewModel extends ChangeNotifier {
   final GroupRepository _groups;
   final RestaurantRepository _restaurants;
   final WeatherRepository _weather;
+  final Random _random; // 투표 순서 섞기 (테스트에서는 고정값을 넣는다)
 
   GroupViewModel({
     required GroupRepository groups,
     required RestaurantRepository restaurants,
     required WeatherRepository weather,
+    Random? random,
   })  : _groups = groups,
         _restaurants = restaurants,
-        _weather = weather;
+        _weather = weather,
+        _random = random ?? Random();
 
   // ---------- 상태 ----------
   Group? _group;
   List<Restaurant> _restaurantList = [];
   bool _raining = false;
   final Map<String, Vote> _votesByMember = {}; // 멤버 한 명당 한 표
+  List<String> _voteOrder = []; // 무작위 투표 순서
   Future<void>? _candidatesFuture;
 
   Group? get group => _group;
@@ -40,6 +46,7 @@ class GroupViewModel extends ChangeNotifier {
   Future<void> createGroup(String name, List<String> memberNames) async {
     _group = await _groups.createGroup(name, memberNames);
     _votesByMember.clear();
+    _shuffleOrder();
     notifyListeners();
   }
 
@@ -90,6 +97,18 @@ class GroupViewModel extends ChangeNotifier {
 
   // ---------- 화면④ 투표 ----------
   Vote? voteOf(String member) => _votesByMember[member];
+
+  /// 다음 차례: 섞은 순서에서 아직 투표하지 않은 첫 사람. 모두 했으면 null.
+  /// (사용자 A 리뷰: 누가 투표할지 매번 직접 고르는 것이 불편함)
+  String? get nextVoter {
+    for (final name in _voteOrder) {
+      if (!_votesByMember.containsKey(name)) return name;
+    }
+    return null;
+  }
+
+  void _shuffleOrder() =>
+      _voteOrder = [for (final m in members) m.name]..shuffle(_random);
 
   int votesFor(int restaurantId) =>
       _votesByMember.values.where((v) => v.restaurantId == restaurantId).length;
@@ -144,6 +163,7 @@ class GroupViewModel extends ChangeNotifier {
     final ids = _votesByMember.values.map((v) => v.id).toList();
     await Future.wait(ids.map(_groups.deleteVote));
     _votesByMember.clear();
+    _shuffleOrder();
     notifyListeners();
   }
 

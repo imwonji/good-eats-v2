@@ -11,7 +11,8 @@ import '../widgets/states.dart';
 import 'result_page.dart';
 
 /// 화면④ 식당 상세 · 투표 — 누구의 어떤 취향과 맞는지 + POST/PATCH /votes
-// Stateful: 지금 투표하는 사람(_voter)과 "저장 중" 표시가 이 화면 안에서 바뀐다.
+// Stateful: 직접 고른 사람(_picked)과 "저장 중" 표시가 이 화면 안에서 바뀐다.
+// 고르지 않으면 GroupViewModel이 정한 다음 차례(nextVoter)가 투표한다.
 class RestaurantDetailPage extends StatefulWidget {
   final int restaurantId;
   const RestaurantDetailPage({super.key, required this.restaurantId});
@@ -21,13 +22,13 @@ class RestaurantDetailPage extends StatefulWidget {
 }
 
 class _RestaurantDetailPageState extends State<RestaurantDetailPage> {
-  String? _voter;
+  String? _picked;
   bool _saving = false;
 
   Future<void> _vote(GroupViewModel vm) async {
-    final voter = _voter;
+    final voter = _picked ?? vm.nextVoter;
     if (voter == null) {
-      showInfo(context, '누가 투표하는지 먼저 골라 주세요');
+      showInfo(context, '모두 투표했어요. 바꿀 사람을 골라 주세요');
       return;
     }
     setState(() => _saving = true);
@@ -39,9 +40,7 @@ class _RestaurantDetailPageState extends State<RestaurantDetailPage> {
             MaterialPageRoute(builder: (_) => const ResultPage()));
       } else {
         showInfo(context, '$voter님 투표 완료 (${vm.totalVotes}/${vm.members.length})');
-        // 다음으로 아직 안 한 사람 자동 선택
-        final next = vm.members.where((m) => vm.voteOf(m.name) == null);
-        setState(() => _voter = next.isEmpty ? null : next.first.name);
+        setState(() => _picked = null); // 다음 차례로 넘어간다
       }
     } catch (e) {
       if (mounted) showError(context, e);
@@ -66,6 +65,7 @@ class _RestaurantDetailPageState extends State<RestaurantDetailPage> {
       );
     }
     final r = item.restaurant;
+    final voter = _picked ?? vm.nextVoter;
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
 
@@ -116,7 +116,13 @@ class _RestaurantDetailPageState extends State<RestaurantDetailPage> {
                       ),
                     ),
                 const Divider(height: 32),
-                Text('누가 투표하나요?', style: text.titleMedium),
+                Text(
+                  voter == null ? '모두 투표했어요' : '$voter님 차례예요',
+                  key: const Key('turnTitle'),
+                  style: text.titleMedium,
+                ),
+                Text('순서는 무작위예요. 이름을 눌러 바꿀 수 있어요.',
+                    style: text.bodySmall),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
@@ -127,12 +133,12 @@ class _RestaurantDetailPageState extends State<RestaurantDetailPage> {
                         label: Text(vm.voteOf(m.name) == null
                             ? m.name
                             : '${m.name} ✓'),
-                        selected: _voter == m.name,
-                        onSelected: (_) => setState(() => _voter = m.name),
+                        selected: voter == m.name,
+                        onSelected: (_) => setState(() => _picked = m.name),
                       ),
                   ],
                 ),
-                if (_voter != null && vm.voteOf(_voter!) != null)
+                if (voter != null && vm.voteOf(voter) != null)
                   Padding(
                     padding: const EdgeInsets.only(top: 6),
                     child: Text('이미 투표했어요. 다시 누르면 이 식당으로 바뀌어요.',
