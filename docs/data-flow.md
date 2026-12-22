@@ -36,7 +36,7 @@ sequenceDiagram
 | 멤버 취향 | 화면② Form (음식 종류·예산·거리) | Form 검증 → `Preference` → `savePreference()` → `PATCH /groups/:id` | 화면③ 후보 목록 | `rankRestaurants()`: 멤버마다 음식 +3, 예산 +1, 거리 +1. 누구의 예산·거리에도 안 맞으면 뺌 | 화면④ "누구의 어떤 취향과 맞는지" → 화면⑤ 백업 후보 |
 | 식당 목록 | `GET /restaurants` | `Restaurant.fromJson` → `List<Restaurant>` (ViewModel 보관) | 화면③④ | 점수순 정렬, 조건 밖 숨김 | 탭 → 화면④ (id + Hero) |
 | 날씨 | Open-Meteo `current=weather_code` | 61~65, 80~82면 비 → `bool raining`, 실패면 false | 화면③ | 0.5km 이내 +2점, "비 와서 가까운 곳 먼저" 배너 | 순위에 반영 |
-| 투표 | 화면④ 투표 버튼 | `vote()` → 첫 표 `POST /votes`, 재투표 `PATCH /votes/:id` | 화면③ 🗳 수, 화면④ 득표, 화면⑤ | 최다 득표, 동점이면 취향 점수 높은 곳 | 화면⑤ 결과 카드 |
+| 투표 | 화면④ 투표 버튼 (차례는 `nextVoter`: 섞은 순서에서 아직 안 한 첫 사람) | `vote()` → 첫 표 `POST /votes`, 재투표 `PATCH /votes/:id` | 화면③ 🗳 수, 화면④ 득표, 화면⑤ | 최다 득표, 동점이면 취향 점수 높은 곳 | 화면⑤ 결과 카드 |
 | AI 한 줄 이유 | `GET /reasons?restaurantId=` (사전 생성) | `String?` → FutureBuilder 4상태 | 화면⑤ | 없으면 빈 상태, 실패해도 결과는 그대로 | — |
 
 ## 진실은 어디에 있나 (SSOT)

@@ -61,5 +61,6 @@ Repository를 따로 둔 덕분에 테스트에서 가짜 Repository(`test/fakes
 
 **그림과 코드가 달랐던 점 (정의서 → 실제)**
 - 정의서에는 투표가 `POST /votes`뿐이었지만, 같은 멤버가 마음을 바꾸면 표가 두 개 생기는 문제가 있어 **재투표는 `PATCH /votes/:id`**, "다시 투표"는 **`DELETE /votes/:id`**를 추가했다.
+- 화면④가 "다음에 누가 투표하나"를 스스로 정하던 것을, 리뷰를 받고 **`GroupViewModel.nextVoter`**로 옮겼다. 화면③과 ④가 같은 차례를 본다.
 - 점수 계산을 ViewModel 안에 두려다가, 테스트하기 쉽게 **`scoring.dart` 순수 함수로 분리**했다.
 - 날씨 실패를 Repository 안에서 `false`로 바꿔, ViewModel은 날씨 오류를 신경 쓰지 않게 했다.
