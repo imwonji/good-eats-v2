@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 
-/// Shared loading / error / empty views so every screen looks the same. // P04
+/// 모든 화면이 같은 로딩 / 오류 / 빈 상태를 쓴다 (중간고사 위젯 유지). // P04
 
 class LoadingView extends StatelessWidget {
   final String message;
-  const LoadingView({super.key, this.message = 'Loading...'});
+  const LoadingView({super.key, this.message = '불러오는 중...'});
 
   @override
   Widget build(BuildContext context) {
-    // P01 Visibility of system status: always show that something is happening.
+    // P01 시스템 상태 보이기: 무언가 진행 중임을 항상 보여 준다.
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -29,7 +29,7 @@ class ErrorView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // P09 Help users recover from errors: plain-language cause + one clear action.
+    // P09 오류 회복: 쉬운 말로 원인 + 할 일 하나.
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -39,19 +39,17 @@ class ErrorView extends StatelessWidget {
             Icon(Icons.wifi_off_rounded,
                 size: 56, color: Theme.of(context).colorScheme.error),
             const SizedBox(height: 12),
-            Text("Couldn't load data",
+            Text('데이터를 불러오지 못했어요',
                 style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 6),
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
+            Text(message,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: 16),
             FilledButton.icon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh),
-              label: const Text('Try again'),
+              label: const Text('다시 시도'),
             ),
           ],
         ),
@@ -64,12 +62,18 @@ class EmptyView extends StatelessWidget {
   final IconData icon;
   final String title;
   final String hint;
-  const EmptyView(
-      {super.key, required this.icon, required this.title, required this.hint});
+  final Widget? action;
+  const EmptyView({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.hint,
+    this.action,
+  });
 
   @override
   Widget build(BuildContext context) {
-    // P10 Help: an empty screen tells the user what to do next.
+    // P10 도움말: 빈 화면은 다음에 할 일을 알려 준다.
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -83,6 +87,7 @@ class EmptyView extends StatelessWidget {
             Text(hint,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodySmall),
+            if (action != null) ...[const SizedBox(height: 16), action!],
           ],
         ),
       ),
@@ -90,5 +95,18 @@ class EmptyView extends StatelessWidget {
   }
 }
 
-/// Wide screen = tablet / desktop / web window. // adaptive layout
-bool isWide(BoxConstraints c) => c.maxWidth >= 700;
+/// 서버 저장 실패 등을 화면 아래에 알린다.
+void showError(BuildContext context, Object error) {
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(
+      content: Text(error.toString()),
+      backgroundColor: Theme.of(context).colorScheme.error,
+    ));
+}
+
+void showInfo(BuildContext context, String text) {
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(text)));
+}
