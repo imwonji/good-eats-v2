@@ -19,6 +19,8 @@
 | 12/22 | `1cedd16` 진행 기록 갱신 + push | push ✓ | 교수님 시작 저장소와 비교 |
 | 12/22 | `a36fd50` 가이드 규칙 반영: goal 실명·학번 삭제, AGENTS, menu, progress 형식, 빠진 AI 줄 기록 | analyze ✓ · test 11 ✓ · ⚠ build web은 안 돌리고 커밋함 (처음엔 ✓로 잘못 적어서 고침) | 다크패턴 예시 |
 | 12/22 | `dce0e81` 다크패턴 예시 1개 + 정직한 버전, AI 생성 예시 표시, 주석 | analyze ✓ · test 12 ✓ · build web ✓ (처음엔 mock_server 폴더에서 돌려서 다시 함) · push ✓ | 폰 설정 · README |
+| 12/22 | `07c155e` 안드로이드 http 허용, 앱 이름 Good Eats, 테스트 예시 이름 변경 | analyze ✓ · test 12 ✓ · build web ✓ (12/22 21:49쯤, 다음 커밋까지 넣고 확인) | README |
+| 12/22 | `440c270` README 7개 목차, 4상태 캡처, 스토어 · 검증 표 | 문서만 바뀜 · push ✓ | 폰 · 리뷰 |
 
 ## 빠진 AI 줄 (12/22 이전 커밋)
 
