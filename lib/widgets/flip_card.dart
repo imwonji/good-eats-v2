@@ -12,7 +12,11 @@ import 'motion.dart';
 class FlipCard extends StatefulWidget {
   final Widget front;
   final Widget back;
-  const FlipCard({super.key, required this.front, required this.back});
+
+  /// 앞면(결과)이 다 보인 순간 알린다. 화면⑤가 이때 이유 · 득표를 연다.
+  final VoidCallback? onRevealed;
+  const FlipCard(
+      {super.key, required this.front, required this.back, this.onRevealed});
 
   @override
   State<FlipCard> createState() => _FlipCardState();
@@ -23,7 +27,9 @@ class _FlipCardState extends State<FlipCard>
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 800),
-  );
+  )..addStatusListener((status) {
+      if (status == AnimationStatus.completed) _notifyRevealed();
+    });
   late final Animation<double> _angle =
       CurvedAnimation(parent: _controller, curve: Curves.easeInOutBack);
 
@@ -31,6 +37,14 @@ class _FlipCardState extends State<FlipCard>
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (reduceMotion(context)) _controller.value = 1; // 즉시 표시
+  }
+
+  // Reduce Motion에서는 build 도중에 완료되므로, 화면을 다 그린 뒤에 알린다.
+  void _notifyRevealed() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.onRevealed?.call();
+    });
+    WidgetsBinding.instance.scheduleFrame();
   }
 
   void _flip() {

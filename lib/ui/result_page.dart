@@ -8,9 +8,17 @@ import '../widgets/format.dart';
 import '../widgets/states.dart';
 
 /// 화면⑤ 결과 — 최다 득표(동점이면 취향 점수) + 3D 뒤집기 + AI 한 줄 이유(FutureBuilder 4상태)
-// Stateless: 결과 · 득표는 GroupViewModel에서 읽기만 한다 (뒤집기 상태는 FlipCard 안).
-class ResultPage extends StatelessWidget {
+/// 카드를 뒤집기 전에는 이유 · 득표 · 백업을 숨긴다 (사용자 B 리뷰: 뒤집기 전에 결과가 새어 나감).
+// Stateful: 어느 식당까지 공개했는지는 이 화면만 쓰는 상태다. 결과 · 득표는 GroupViewModel에서 읽는다.
+class ResultPage extends StatefulWidget {
   const ResultPage({super.key});
+
+  @override
+  State<ResultPage> createState() => _ResultPageState();
+}
+
+class _ResultPageState extends State<ResultPage> {
+  int? _revealedId; // 이긴 식당이 바뀌면 id가 달라져 다시 숨는다
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +36,8 @@ class ResultPage extends StatelessWidget {
         ),
       );
     }
+
+    final revealed = _revealedId == winner.id;
 
     return Scaffold(
       appBar: AppBar(title: Text('${vm.group?.name ?? ''} 결과')),
@@ -53,35 +63,45 @@ class ResultPage extends StatelessWidget {
                     key: ValueKey(winner.id),
                     back: const _CardFace(child: _BackFace()),
                     front: _CardFace(child: _WinnerFace(item: winner)),
+                    onRevealed: () => setState(() => _revealedId = winner.id),
                   ),
                 ),
                 const SizedBox(height: 20),
-                _ReasonBox(restaurantId: winner.id),
-                const SizedBox(height: 20),
-                Text('득표', style: text.titleMedium),
-                for (final s in vm.ranked)
-                  if (vm.votesFor(s.id) > 0)
-                    ListTile(
-                      dense: true,
-                      contentPadding: EdgeInsets.zero,
-                      leading: Text(s.restaurant.emoji,
-                          style: const TextStyle(fontSize: 22)),
-                      title: Text(s.restaurant.name),
-                      subtitle: Text(vm.votersFor(s.id).join(', ')),
-                      trailing: Text('${vm.votesFor(s.id)}표 · ${s.score}점'),
-                    ),
-                if (vm.backups.isNotEmpty) ...[
-                  const SizedBox(height: 12),
-                  Text('혹시 자리가 없으면 (백업 후보)', style: text.titleMedium),
-                  for (final s in vm.backups)
-                    ListTile(
-                      dense: true,
-                      contentPadding: EdgeInsets.zero,
-                      leading: Text(s.restaurant.emoji,
-                          style: const TextStyle(fontSize: 22)),
-                      title: Text(s.restaurant.name),
-                      subtitle: Text(s.reason),
-                    ),
+                if (!revealed)
+                  Text(
+                    '카드를 뒤집으면 이유와 득표가 보여요',
+                    key: const Key('resultHidden'),
+                    textAlign: TextAlign.center,
+                    style: text.bodyMedium,
+                  )
+                else ...[
+                  _ReasonBox(restaurantId: winner.id),
+                  const SizedBox(height: 20),
+                  Text('득표', style: text.titleMedium),
+                  for (final s in vm.ranked)
+                    if (vm.votesFor(s.id) > 0)
+                      ListTile(
+                        dense: true,
+                        contentPadding: EdgeInsets.zero,
+                        leading: Text(s.restaurant.emoji,
+                            style: const TextStyle(fontSize: 22)),
+                        title: Text(s.restaurant.name),
+                        subtitle: Text(vm.votersFor(s.id).join(', ')),
+                        trailing: Text('${vm.votesFor(s.id)}표 · ${s.score}점'),
+                      ),
+                  if (vm.backups.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    Text('혹시 자리가 없으면 (백업 후보)', style: text.titleMedium),
+                    for (final s in vm.backups)
+                      ListTile(
+                        dense: true,
+                        contentPadding: EdgeInsets.zero,
+                        leading: Text(s.restaurant.emoji,
+                            style: const TextStyle(fontSize: 22)),
+                        title: Text(s.restaurant.name),
+                        subtitle: Text(s.reason),
+                      ),
+                  ],
                 ],
                 const SizedBox(height: 20),
                 Row(
