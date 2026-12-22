@@ -1,0 +1,59 @@
+# 진행 기록 (docs/progress.md)
+
+규칙: **한 단계 = 한 줄.** 무엇을 했나 · 어떻게 확인했나 · 결과 · 커밋.
+AI가 관여한 단계는 `AI` 칸에 `prompt-log.md`의 번호를 적는다. 빌드가 성공할 때마다 커밋하고 해시를 적는다.
+(커밋 해시 확인: `git log --oneline -1`)
+
+## 0. 기획
+
+| 날짜 | 단계 | 확인 방법 · 결과 | AI | 커밋 |
+|---|---|---|---|---|
+| 10/29 | 중간고사 제출: UI 프로토타입 (GET만, 상태관리 없음) | 1분 데모 영상 | #1–4 | `85ddfbb` |
+| 12/3 | 기말 정의서(goal.md) 확정·제출 | 제출 완료 | | |
+
+## 1. 구현 (12/20)
+
+| 날짜 | 단계 | 확인 방법 · 결과 | AI | 커밋 |
+|---|---|---|---|---|
+| 12/20 | v2 구조 결정: ui / viewmodel / data / model 4층, Provider 하나 | 정의서 6장 그림과 비교 | #5 | |
+| 12/20 | db.json 새로 작성 (restaurants 12, reasons 12, groups·votes 빈 배열), `npm run reset` 추가 | `curl` 로 POST /groups, PATCH /groups/1, GET /reasons?restaurantId=3 응답 확인 | #6 | |
+| 12/20 | 모델 · Validators · ApiClient · Repository 3개 | (클라우드에서) `flutter analyze` error 0 | #6 | |
+| 12/20 23:20 | **내 노트북**: clone, 3.47.4에서 `flutter create`로 플랫폼 폴더 생성, 데이터 층 파일 넣기 | git 이메일 미설정으로 첫 커밋 실패 → `git config user.email` 후 성공. 커밋 순서가 계획과 반대(데이터 → 의존성)지만 데이터 층이 Provider를 안 써서 둘 다 빌드됨 | #6 | `dbf0061`, `d11f49c` |
+| 12/20 23:25 | 내 노트북 확인: `flutter analyze`, analysis_options 커밋, json-server 실행 | Flutter 3.47.4에서 "No issues found!", `npm start` → /restaurants /groups /votes /reasons 4개 열림 | | `be30881` |
+| 12/20 23:30 | package-lock 커밋, GitHub에 push | `85ddfbb..2ebe4ec main -> main`, `origin/main` = `2ebe4ec` | | `2ebe4ec` |
+| 12/20 | 취향 점수 `scoring.dart` + GroupViewModel | ViewModel 테스트 4개 통과 | #7, #8 | |
+| 12/20 | 설계 변경: 재투표는 PATCH, 다시 투표는 DELETE (정의서는 POST만) | 같은 멤버가 두 번 투표하면 표가 2개 되는 문제 발견 → 테스트 2에서 표 수 유지 확인 | #8 | |
+| 12/20 | 화면①~⑤, 중간고사 화면 삭제 | 브라우저(아이폰 크기 390×844)에서 ①→⑤ 끝까지, db.json에 그룹 1·취향 3·투표 3 저장 확인 | #9, #10 | |
+| 12/20 | 버그: 화면① 테스트에서 버튼을 못 찾음 | 원인: 테스트 화면이 짧아 ListView가 버튼을 안 그림 → 테스트 화면 크기 키움 | #11 | |
+| 12/20 | 가격 표시 통일 (11000원 → 11,000원) | 스크린샷 확인 | | |
+| 12/20 | 취향 수정 → 순위 변경 장면 확인 | 3명 예산 12,000 → 8,000원: 8,000원 넘는 식당 빠지고 3곳 남음 (`screenshots/v2/10`, `12`) | | |
+| 12/20 | 테스트 11개, 문서(README · AGENTS · architecture · data-flow · verification · dark-patterns · store) | 깨끗한 복사본에서 pub get → analyze → test → build web 성공 | #11, #12 | |
+| 12/20 | 팔레트 변경: 4가지 비교 후 **그린 선택**, 카드 디자인 정리, 결과 카드 글자 대비 수정 | 실제 앱 스크린샷 4종 비교, 테스트 11개 통과 | #14 | |
+
+## 2. 확인 · 리뷰 (직접 채우기)
+
+| 날짜 | 단계 | 확인 방법 · 결과 | AI | 커밋 |
+|---|---|---|---|---|
+| | 내 노트북에서 첫 실행 (json-server + Chrome) | | | |
+| | 아이폰 실기기 (Flutter Web + Safari) | 기기·iOS 버전: | | |
+| | 오류 상태 확인 (서버 끄고 다시 시도) | | | |
+| | 동작 줄이기 켜고 확인 | | | |
+| | 친구 리뷰 1 | 걸린 시간: | | |
+| | 친구 리뷰 2 | 걸린 시간: | | |
+| | 친구 리뷰 3 | 걸린 시간: | | |
+| | 리뷰 반영: | 무엇을 왜 바꿨나: | | |
+
+## 3. 제출 (직접 채우기)
+
+| 날짜 | 단계 | 확인 방법 · 결과 | 커밋 |
+|---|---|---|---|
+| | 발표 자료 완성 | | |
+| | 발표 영상 녹화 · YouTube 일부 공개 | 로그아웃 창에서 링크 열림 확인 | |
+| | 태그 v2.0 | 깨끗한 clone에서 analyze · test · build 성공 | |
+| | 제출 | 저장소 URL · 영상 링크 · 자료 · 포트폴리오 | |
+
+## 배운 것 · 막힌 것 (한 줄씩, 발표 "검증" 파트에 그대로 씀)
+- FutureBuilder의 future를 build 안에서 만들면 화면이 다시 그려질 때마다 요청이 또 나감 → ViewModel에 보관
+- 정의서의 그림(POST만)과 실제 코드가 달라짐 → 그림을 고치고 이유를 architecture.md에 남김
+- iOS 앱 설치는 Mac이 필요 → Windows에서는 Flutter Web + Safari로 실기기 확인
+- 
