@@ -9,6 +9,7 @@ import 'states.dart';
 
 /// 멤버 한 명의 취향 입력 Form.
 /// 화면② 와 화면③ "취향 수정" 바텀시트가 함께 쓴다.
+// Stateful: 고른 음식 칩 · 입력칸 · "저장 중" 표시가 이 Form 안에서 바뀐다.
 class PreferenceForm extends StatefulWidget {
   final Member member;
   final VoidCallback? onSaved;

@@ -6,6 +6,7 @@ import '../widgets/preference_form.dart';
 import 'candidate_list_page.dart';
 
 /// 화면② 취향 입력 — 멤버마다 Form 검증 + PATCH /groups/:id
+// Stateful: 지금 고른 멤버(_selected)가 이 화면 안에서 바뀐다. 취향 자체는 ViewModel에 있다.
 class PreferencePage extends StatefulWidget {
   const PreferencePage({super.key});
 

@@ -2,12 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../viewmodel/group_view_model.dart';
+import '../viewmodel/settings_view_model.dart';
+import '../widgets/dark_pattern_demo.dart';
 import '../widgets/format.dart';
 import '../widgets/restaurant_avatar.dart';
+import '../widgets/settings_menu.dart';
 import '../widgets/states.dart';
 import 'result_page.dart';
 
 /// 화면④ 식당 상세 · 투표 — 누구의 어떤 취향과 맞는지 + POST/PATCH /votes
+// Stateful: 지금 투표하는 사람(_voter)과 "저장 중" 표시가 이 화면 안에서 바뀐다.
 class RestaurantDetailPage extends StatefulWidget {
   final int restaurantId;
   const RestaurantDetailPage({super.key, required this.restaurantId});
@@ -66,7 +70,10 @@ class _RestaurantDetailPageState extends State<RestaurantDetailPage> {
     final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: Text(r.name)),
+      appBar: AppBar(
+        title: Text(r.name),
+        actions: const [SettingsMenuButton()],
+      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -152,6 +159,11 @@ class _RestaurantDetailPageState extends State<RestaurantDetailPage> {
                   textAlign: TextAlign.center,
                   style: text.bodyMedium,
                 ),
+                // 다크패턴 예시: ⋮ 메뉴에서 켰을 때만 (기본 꺼짐, 가이드 단계 8)
+                if (context.watch<SettingsViewModel>().showDarkPattern) ...[
+                  const Divider(height: 40),
+                  DarkPatternDemo(restaurantName: r.name),
+                ],
               ],
             ),
           ),

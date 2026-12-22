@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:good_eats/ui/group_create_page.dart';
 import 'package:good_eats/viewmodel/group_view_model.dart';
+import 'package:good_eats/viewmodel/settings_view_model.dart';
 import 'package:provider/provider.dart';
 
 import 'fakes.dart';
@@ -14,12 +15,17 @@ void main() {
     addTearDown(tester.view.reset);
 
     final groups = FakeGroupRepository();
-    await tester.pumpWidget(ChangeNotifierProvider(
-      create: (_) => GroupViewModel(
-        groups: groups,
-        restaurants: FakeRestaurantRepository(),
-        weather: FakeWeatherRepository(),
-      ),
+    await tester.pumpWidget(MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => GroupViewModel(
+            groups: groups,
+            restaurants: FakeRestaurantRepository(),
+            weather: FakeWeatherRepository(),
+          ),
+        ),
+        ChangeNotifierProvider(create: (_) => SettingsViewModel()),
+      ],
       child: const MaterialApp(home: GroupCreatePage()),
     ));
 

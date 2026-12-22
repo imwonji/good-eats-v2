@@ -7,6 +7,8 @@ import 'motion.dart';
 /// 화면⑤ 결과 카드 3D 뒤집기 공개 (더 놀랍게).
 /// 뒷면("?")을 누르면 Y축으로 돌아 앞면(결과)이 보인다.
 /// Reduce Motion이 켜져 있으면 처음부터 앞면을 보여 준다.
+/// 왜 움직이나: 30분 걸리던 결정이 끝났다는 결과를 알린다.
+// Stateful: AnimationController(뒤집힌 정도)가 이 위젯 안에서 바뀐다.
 class FlipCard extends StatefulWidget {
   final Widget front;
   final Widget back;

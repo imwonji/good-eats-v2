@@ -8,6 +8,7 @@ import '../widgets/format.dart';
 import '../widgets/states.dart';
 
 /// 화면⑤ 결과 — 최다 득표(동점이면 취향 점수) + 3D 뒤집기 + AI 한 줄 이유(FutureBuilder 4상태)
+// Stateless: 결과 · 득표는 GroupViewModel에서 읽기만 한다 (뒤집기 상태는 FlipCard 안).
 class ResultPage extends StatelessWidget {
   const ResultPage({super.key});
 
@@ -121,6 +122,7 @@ class ResultPage extends StatelessWidget {
   }
 }
 
+// Stateless: 카드 겉모양만 그린다.
 class _CardFace extends StatelessWidget {
   final Widget child;
   const _CardFace({required this.child});
@@ -154,6 +156,7 @@ class _CardFace extends StatelessWidget {
   }
 }
 
+// Stateless: 고정된 "?" 면.
 class _BackFace extends StatelessWidget {
   const _BackFace();
 
@@ -173,6 +176,7 @@ class _BackFace extends StatelessWidget {
   }
 }
 
+// Stateless: 받은 결과 식당을 보여 주기만 한다.
 class _WinnerFace extends StatelessWidget {
   final ScoredRestaurant item;
   const _WinnerFace({required this.item});
@@ -216,6 +220,7 @@ class _WinnerFace extends StatelessWidget {
 }
 
 /// AI 한 줄 이유 — FutureBuilder 4상태. 실패해도 결과 카드는 그대로 보인다.
+// Stateful: AI 이유 Future를 보관해야 build마다 다시 요청하지 않는다 ("다시 시도" 때만 새로).
 class _ReasonBox extends StatefulWidget {
   final int restaurantId;
   const _ReasonBox({required this.restaurantId});
@@ -271,7 +276,8 @@ class _ReasonBoxState extends State<_ReasonBox> {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('✨ 왜 여기일까요? (AI 한 줄)', style: text.labelLarge),
+                Text('✨ 왜 여기일까요? · AI 생성 예시 (미리 준비한 답)',
+                    style: text.labelLarge),
                 const SizedBox(height: 8),
                 body,
               ],

@@ -15,8 +15,9 @@
 | 12/22 | `b2d5a87` GroupViewModel · scoring | analyze ✓ · ⚠ 미리 해 둔 `git rm`이 섞여 이 커밋 하나만으로는 빌드 안 됨 | 화면 |
 | 12/22 | `494f92d` 화면①~⑤ + 그린 테마 | analyze ✓ · **내 노트북 Chrome에서 ①→⑤ 끝까지 동작** | 테스트 |
 | 12/22 | `ae9a683` 테스트 | test 11 ✓ (Windows) | 문서 |
-| 12/22 | `69a2d81` 문서 + push | push ✓ | 교수님 시작 저장소와 비교 |
-| 12/22 | (이 커밋) 가이드 규칙 반영: goal 실명·학번 삭제, AGENTS 규칙, menu.md, progress 형식, 빠진 AI 줄 기록 | analyze ✓ · test ✓ · build web ✓ | 다크패턴 예시 |
+| 12/22 | `69a2d81` 문서 + push | push ✓ | 진행 기록 |
+| 12/22 | `1cedd16` 진행 기록 갱신 + push | push ✓ | 교수님 시작 저장소와 비교 |
+| 12/22 | `a36fd50` 가이드 규칙 반영: goal 실명·학번 삭제, AGENTS, menu, progress 형식, 빠진 AI 줄 기록 | analyze ✓ · test 11 ✓ · ⚠ build web은 안 돌리고 커밋함 (처음엔 ✓로 잘못 적어서 고침) | 다크패턴 예시 |
 
 ## 빠진 AI 줄 (12/22 이전 커밋)
 
@@ -33,6 +34,7 @@
 | `494f92d` | AI: Claude / 화면 5개 받아들임 / 탁한 주황 팔레트를 그린으로 고침 (4가지 비교 후 내가 고름) / 주황 팔레트 버림 |
 | `ae9a683` | AI: Claude / 테스트 받아들임 / — / — |
 | `69a2d81` | AI: Claude / 문서 초안 받아들임 / — / — |
+| `1cedd16` | AI: Claude / 진행 기록 초안 받아들임 / — / — |
 
 ("—" 칸은 내가 코드를 다시 읽고 고친 것 · 버린 것이 있으면 채운다. `docs/prompt-log.md` 판단 칸과 같게.)
 

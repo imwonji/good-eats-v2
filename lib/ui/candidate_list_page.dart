@@ -7,11 +7,13 @@ import '../widgets/animated_rank_list.dart';
 import '../widgets/format.dart';
 import '../widgets/preference_form.dart';
 import '../widgets/restaurant_avatar.dart';
+import '../widgets/settings_menu.dart';
 import '../widgets/states.dart';
 import 'restaurant_detail_page.dart';
 import 'result_page.dart';
 
 /// 화면③ 추천 후보 목록 — FutureBuilder 4상태 + 취향 점수순 AnimatedList
+// Stateless: 목록 · 순위 · 투표 수는 모두 GroupViewModel에서 읽기만 한다.
 class CandidateListPage extends StatelessWidget {
   const CandidateListPage({super.key});
 
@@ -28,6 +30,7 @@ class CandidateListPage extends StatelessWidget {
             icon: const Icon(Icons.tune),
             label: const Text('취향 수정'),
           ),
+          const SettingsMenuButton(),
         ],
       ),
       body: FutureBuilder<void>(
@@ -110,6 +113,7 @@ class CandidateListPage extends StatelessWidget {
   }
 }
 
+// Stateful: 바텀시트에서 고른 멤버 이름이 바뀐다.
 class _PreferenceSheet extends StatefulWidget {
   final String initial;
   const _PreferenceSheet({required this.initial});
@@ -158,6 +162,7 @@ class _PreferenceSheetState extends State<_PreferenceSheet> {
 }
 
 /// 모든 후보 카드는 같은 크기 · 같은 색 (특정 식당 밀어주기 없음 — 다크패턴 점검 ⑨)
+// Stateless: 받은 식당 · 점수를 보여 주기만 한다.
 class _CandidateCard extends StatelessWidget {
   final ScoredRestaurant item;
   final int rank;
@@ -253,6 +258,7 @@ class _CandidateCard extends StatelessWidget {
   }
 }
 
+// Stateless: 글자 · 색만 받아 그린다.
 class _Pill extends StatelessWidget {
   final String label;
   final Color? background;

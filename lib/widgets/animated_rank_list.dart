@@ -8,6 +8,8 @@ typedef RankItemBuilder = Widget Function(
 
 /// 취향이 바뀌면 조건 밖 식당은 AnimatedList로 빠지고 새 후보가 들어온다.
 /// (순서만 바뀐 식당은 애니메이션 없이 자리만 바꿈)
+/// 왜 움직이나: 취향을 바꾼 결과(어떤 식당이 빠지고 들어왔는지)를 알린다.
+// Stateful: 지금 화면에 그려진 목록(_items)을 기억해야 새 목록과 비교할 수 있다.
 class AnimatedRankList extends StatefulWidget {
   final List<ScoredRestaurant> items;
   final RankItemBuilder itemBuilder;

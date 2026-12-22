@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 /// 모든 화면이 같은 로딩 / 오류 / 빈 상태를 쓴다 (중간고사 위젯 유지). // P04
 
+// Stateless: 문구만 받아 그린다 (아래 ErrorView · EmptyView도 같음).
 class LoadingView extends StatelessWidget {
   final String message;
   const LoadingView({super.key, this.message = '불러오는 중...'});

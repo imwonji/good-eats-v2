@@ -3,10 +3,12 @@ import 'package:provider/provider.dart';
 
 import '../model/validators.dart';
 import '../viewmodel/group_view_model.dart';
+import '../widgets/settings_menu.dart';
 import '../widgets/states.dart';
 import 'preference_page.dart';
 
 /// 화면① 그룹 만들기 — Form 검증 + POST /groups
+// Stateful: 입력칸 컨트롤러 · 멤버 칸 개수 · "만드는 중" 표시가 이 화면 안에서 바뀐다.
 class GroupCreatePage extends StatefulWidget {
   const GroupCreatePage({super.key});
 
@@ -86,7 +88,10 @@ class _GroupCreatePageState extends State<GroupCreatePage> {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Good Eats · 그룹 만들기')),
+      appBar: AppBar(
+        title: const Text('Good Eats · 그룹 만들기'),
+        actions: const [SettingsMenuButton()],
+      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
