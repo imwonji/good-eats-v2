@@ -12,8 +12,8 @@ void main() {
       expect(Validators.name('가나다라마바사아자차'), isNull);
     });
     test('멤버 이름 중복 → 오류', () {
-      expect(Validators.memberName('원호', ['원호', '민준', '원호']), isNotNull);
-      expect(Validators.memberName('민준', ['원호', '민준', '서연']), isNull);
+      expect(Validators.memberName('지민', ['지민', '민준', '지민']), isNotNull);
+      expect(Validators.memberName('민준', ['지민', '민준', '서연']), isNull);
     });
   });
 

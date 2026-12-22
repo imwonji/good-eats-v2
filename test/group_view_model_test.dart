@@ -15,7 +15,7 @@ void main() {
     restaurants = FakeRestaurantRepository();
     weather = FakeWeatherRepository();
     vm = GroupViewModel(groups: groups, restaurants: restaurants, weather: weather);
-    await vm.createGroup('금요일팟', ['원호', '민준', '서연']);
+    await vm.createGroup('금요일팟', ['지민', '민준', '서연']);
     await vm.candidatesFuture;
   });
 
@@ -26,9 +26,9 @@ void main() {
     var notified = 0;
     vm.addListener(() => notified++);
 
-    // 원호 · 민준: 일식, 예산 12,000원, 1km
+    // 지민 · 민준: 일식, 예산 12,000원, 1km
     const japanese = Preference(cuisines: {'일식'}, budget: 12000, maxDistanceKm: 1.0);
-    await vm.savePreference('원호', japanese);
+    await vm.savePreference('지민', japanese);
     await vm.savePreference('민준', japanese);
 
     expect(notified, 2, reason: '저장할 때마다 화면에 알림');
@@ -37,7 +37,7 @@ void main() {
     final ranked = vm.ranked;
     expect(ranked.first.restaurant.name, '라멘', reason: '일식 + 예산 + 거리 모두 맞음');
     expect(ranked.first.score, 10); // 2명 × (3 + 1 + 1)
-    expect(ranked.first.cuisineFans, ['원호', '민준']);
+    expect(ranked.first.cuisineFans, ['지민', '민준']);
     expect(ranked.map((s) => s.id), isNot(contains(4)),
         reason: '스시는 25,000원 · 1.6km → 누구의 예산/거리에도 안 맞아 빠짐');
     expect(ranked.map((s) => s.id), isNot(contains(3)),
@@ -45,7 +45,7 @@ void main() {
   });
 
   test('ViewModel 테스트 2: 최다 득표가 결과, 동점이면 취향 점수가 높은 곳, 재투표는 PATCH', () async {
-    await vm.savePreference('원호',
+    await vm.savePreference('지민',
         const Preference(cuisines: {'일식'}, budget: 12000, maxDistanceKm: 1.0));
     await vm.savePreference('민준',
         const Preference(cuisines: {'한식'}, budget: 12000, maxDistanceKm: 1.0));
@@ -54,14 +54,14 @@ void main() {
     expect(vm.winner, isNull, reason: '투표 전에는 결과 없음');
 
     // 1:1 동점 → 라멘(일식 2명, 12점)이 순두부(한식 1명, 9점)보다 점수 높음
-    await vm.vote('원호', 1); // 순두부
+    await vm.vote('지민', 1); // 순두부
     await vm.vote('민준', 2); // 라멘
     expect(vm.votesFor(1), 1);
     expect(vm.votesFor(2), 1);
     expect(vm.winner!.restaurant.name, '라멘');
 
-    // 원호가 마음을 바꿈 → 새 표가 아니라 PATCH, 표 수는 그대로 2
-    await vm.vote('원호', 2);
+    // 지민가 마음을 바꿈 → 새 표가 아니라 PATCH, 표 수는 그대로 2
+    await vm.vote('지민', 2);
     expect(groups.calls, contains('PATCH /votes/1'));
     expect(vm.totalVotes, 2);
     expect(vm.votesFor(2), 2);
@@ -80,7 +80,7 @@ void main() {
     weather.raining = true;
     vm.reloadCandidates();
     await vm.candidatesFuture;
-    await vm.savePreference('원호',
+    await vm.savePreference('지민',
         const Preference(cuisines: {'일식'}, budget: 12000, maxDistanceKm: 1.0));
     // 라멘(일식 3+1+1=5, 0.6km) vs 순두부(0+1+1+비2=4, 0.3km)
     final ramen = vm.scoredById(2)!;

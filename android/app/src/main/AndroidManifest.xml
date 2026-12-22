@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- json-server(http)와 날씨 API에 접속하려고 필요 -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="good_eats"
+        android:usesCleartextTraffic="true"
+        android:label="Good Eats"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

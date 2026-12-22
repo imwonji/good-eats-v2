@@ -1,11 +1,11 @@
 {
-    "name": "good_eats",
-    "short_name": "good_eats",
+    "name": "Good Eats",
+    "short_name": "Good Eats",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0F9D58",
+    "theme_color": "#0F9D58",
+    "description": "친구들 취향을 합쳐 밥집 한 곳을 정하는 앱",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -20,9 +20,9 @@ void main() {
       restaurants: FakeRestaurantRepository(),
       weather: FakeWeatherRepository(),
     );
-    await vm.createGroup('금요일팟', ['원호', '민준']);
+    await vm.createGroup('금요일팟', ['지민', '민준']);
     await vm.candidatesFuture;
-    await vm.savePreference('원호',
+    await vm.savePreference('지민',
         const Preference(cuisines: {'일식'}, budget: 12000, maxDistanceKm: 1.0));
     final settings = SettingsViewModel();
 

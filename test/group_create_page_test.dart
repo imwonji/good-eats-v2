@@ -37,8 +37,8 @@ void main() {
 
     // 중복 멤버
     await tester.enterText(find.byKey(const Key('groupNameField')), '금요일팟');
-    await tester.enterText(find.byKey(const Key('memberField0')), '원호');
-    await tester.enterText(find.byKey(const Key('memberField1')), '원호');
+    await tester.enterText(find.byKey(const Key('memberField0')), '지민');
+    await tester.enterText(find.byKey(const Key('memberField1')), '지민');
     await tester.enterText(find.byKey(const Key('memberField2')), '서연');
     await tester.tap(find.byKey(const Key('createGroup')));
     await tester.pump();
