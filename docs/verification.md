@@ -40,7 +40,7 @@ Claude가 브라우저 자동화로 실행하고 찍은 화면이다 (12/22, 리
 ## 3. 기기 확인 — 안드로이드 에뮬레이터 (12/22~12/23)
 - **기기 · OS:** Android Studio 에뮬레이터 `sdk gphone64 x86 64`, Android 17 (API 37), 화면 1080×2400
 - **실기기에 설치하지 못한 이유:** 내 폰은 아이폰, 노트북은 Windows다. 아이폰에 설치하려면 Mac과 Xcode가 필요한데 Mac이 없고, 안드로이드 폰도 빌리지 못했다. 그래서 에뮬레이터에 설치하고 영상을 찍었다.
-- **설치 화면:** `screenshots/v2/16_emulator_installed.png` · **30초 영상:** (링크 추가)
+- **설치 화면:** `screenshots/v2/16_emulator_installed.png` · **30초 영상:** https://youtu.be/hRyGHJ4gpaw
 - **명령:** `flutter run -d emulator-5554 --dart-define=API_BASE=http://10.0.2.2:3000`
 
 | 확인한 것 | 결과 | 증거 |

@@ -11,7 +11,8 @@ Good Eats는 같이 밥 먹을 친구 2~6명의 취향(음식 종류 · 예산 �
 | ![후보](docs/screenshots/v2/05_candidates.png) | ![상세](docs/screenshots/v2/06_detail.png) | ![결과](docs/screenshots/v2/08_result_front.png) |
 
 - 중간고사 1분 데모: https://youtu.be/qNA78QIYfPE
-- 기말 발표 영상: (12/23에 링크 추가)
+- 기말 발표 영상 (5분 48초): https://youtu.be/KFyO9Ja21ow
+- 기말 30초 데모 (안드로이드 에뮬레이터): https://youtu.be/hRyGHJ4gpaw
 
 ## 2. 문제와 목적
 
@@ -142,7 +143,7 @@ flutter run -d chrome
 - 수업 시작 저장소 https://github.com/hongsw/gai3008-final-starter (README 목차, AGENTS.md 규칙, 진행 기록 형식 참고)
 - 참조 앱: Beli ([현행 분석](docs/현행분석.md))
 
-**AI 사용:** 정의서를 바탕으로 한 v2 코드 · 테스트 · 문서의 초안은 Claude가 작성했다. 나는 정의서와 방향을 정하고, 내 노트북에서 실행 · 확인 · 커밋했다.
+**AI 사용:** 정의서를 바탕으로 한 v2 코드 · 테스트 · 문서와 발표 자료 · 대본의 초안은 Claude가 작성했다. 나는 정의서와 방향을 정하고, 내 노트북에서 실행 · 확인 · 커밋했다.
 
 | 도구 | 받아들임 | 고침 | 버림 |
 |---|---|---|---|
