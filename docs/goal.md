@@ -1,7 +1,7 @@
 # Good Eats v2 — 기말 계획 (docs/goal.md)
 
 개인 과제 (가이드 규칙에 따라 실명 · 학번은 적지 않음)
-상태: 구현 완료 (실기기 · 사용자 리뷰는 `verification.md`에 기록)
+상태: 구현 완료. 실기기 대신 안드로이드 에뮬레이터로 확인했고, 이유와 사용자 리뷰는 `verification.md`에 있다
 
 ## 0. 중간고사 → 기말, 달라지는 것
 ① 화면만 있던 앱이 json-server에서 식당·그룹을 읽고 그룹·취향·투표를 저장(POST · PATCH · DELETE)한다 — 데이터가 실제로 오가는 앱으로.
@@ -30,7 +30,7 @@
 | json-server | `/restaurants`, `/groups`, `/votes`, `/reasons` (화면 → ViewModel → Repository → json-server) |
 | 다크패턴 (점검·회피) | `docs/dark-patterns.md` |
 | 애니메이션 효과 | 화면③→④ 식당 아바타 Hero, 화면③ 취향이 바뀌면 조건 밖 식당은 AnimatedList로 빠지고 새 후보가 들어옴, 화면⑤ 결과 카드 3D 뒤집기. Reduce Motion이 켜져 있으면 모두 즉시 표시 (`lib/widgets/motion.dart`) |
-| AI 협업 | 화면⑤ "왜 이 곳인지" 한 줄: 사전 생성 답을 db.json `/reasons`에 넣고 FutureBuilder 4상태로 보여 줌. 실패해도 결과는 그대로. 개발 중 AI 사용은 `docs/prompt-log.md`에 수용·수정·폐기로 기록 |
+| AI 협업 | 화면⑤ "왜 이 곳인지" 한 줄: 사전 생성 답을 db.json `/reasons`에 넣고 5초 로딩 뒤 FutureBuilder 4상태로 보여 줌. 실패해도 결과는 그대로. 개발 중 AI 사용은 `docs/prompt-log.md`에 수용·수정·폐기로 기록 |
 
 ## 4. 자유 확장
 - 방향: 더 단단하게, 더 친절하게, 더 놀랍게, 더 멀리

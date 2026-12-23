@@ -103,7 +103,7 @@ flowchart TD
 ### 알려진 한계
 - 폰 한 대로 한자리에서 같이 정하는 방식이다. 각자 폰으로 하면 오래 걸리거나 무시할 수 있어서 이렇게 골랐지만, 떨어져 있는 친구와는 쓸 수 없다.
 - 한 사람이 한 곳에만 투표할 수 있다 (사용자 A 리뷰, 다음 버전).
-- AI 한 줄 이유는 식당마다 미리 준비한 문장이라, 실제 그룹의 취향과 딱 맞지 않을 수 있다. 화면에 "AI 생성 예시"로 표시한다.
+- AI 한 줄 이유는 식당마다 미리 준비한 문장을 5초 로딩 뒤에 보여 주는 것이라, 실제 그룹의 취향과 딱 맞지 않을 수 있다. 화면에 "AI 생성 예시"로 표시한다.
 - 식당 12곳의 가격과 거리는 예시 데이터다.
 - 중간고사에 있던 "못 먹는 음식 제외"는 아직 없다.
 - 서버가 노트북에서 돌아서, 실제 폰으로 쓰려면 노트북과 같은 와이파이에 있어야 한다.
@@ -135,7 +135,7 @@ flutter run -d chrome
 - 비 오는 날 장면을 보려면 `--dart-define=FORCE_RAIN=true`를 붙인다 (위 스크린샷도 이 옵션으로 찍음).
 - 데모 전에 그룹과 투표를 비우려면 서버를 끄고 `npm run reset`.
 
-확인 3종: `flutter analyze` · `flutter test` · `flutter build web`
+확인 3종: `flutter analyze` · `flutter test` · `flutter build web` (Flutter 3.47.4 기준. 더 새 버전에서는 analyze가 `material.dart` 이동 안내(info)를 보여 줄 수 있지만 테스트와 빌드는 통과한다)
 
 ## 7. 참고 자료와 AI 사용 기록
 
@@ -150,3 +150,5 @@ flutter run -d chrome
 | Claude | 4층 구조, 점수 규칙, 화면 5개, 테스트, 문서 초안 | 색: 4가지를 비교해 그린으로 | 처음 제안된 주황 팔레트 |
 
 항목별 판단: [prompt-log.md](docs/prompt-log.md) · 커밋별 기록: [progress.md](docs/progress.md) · 규칙: [AGENTS.md](AGENTS.md) · 확장과 뺀 것: [menu.md](docs/menu.md) · 계획: [goal.md](docs/goal.md) · 스토어 페이지: [store.md](docs/store.md)
+
+`docs/`의 디자인가이드 · 셀프논증 · 앱요약 · 원칙카드 · 자가평가는 중간고사 때 쓴 문서라 지금 앱과 다르다.
